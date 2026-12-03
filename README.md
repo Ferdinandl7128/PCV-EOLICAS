@@ -57,7 +57,5 @@ O objetivo é determinar um percurso que parta da subestação, visite todas as 
 
 Como o grafo é completo e não direcionado, o número de arestas é:
 
-\[
-|E|=\frac{12(12-1)}{2}=66
-\]
+|E| = 12 * 11/ 2 = 66
 
