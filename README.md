@@ -1,13 +1,12 @@
 Otimização de Rotas em Parques Eólicos utilizando Heurísticas
 
-📌 Sobre o projeto
+## 📌 Sobre o projeto
 
-Este projeto foi desenvolvido como atividade acadêmica na área de Otimização Combinatória, com o objetivo de aplicar conceitos de Teoria dos Grafos, Problema do Caixeiro Viajante (PCV) e Heurísticas em um problema relacionado à manutenção de turbinas eólicas.
+Este projeto foi desenvolvido como atividade acadêmica na disciplina de **Estrutura de Dados**, com o objetivo de aplicar conceitos de **Teoria dos Grafos**, **Problema do Caixeiro Viajante (PCV)** e **Heurísticas** em um problema relacionado à manutenção de turbinas eólicas.
 
-O problema consiste em determinar uma rota para que uma equipe de manutenção possa percorrer um conjunto de turbinas eólicas, visitando cada uma delas exatamente uma vez e retornando ao ponto de partida, buscando minimizar a distância total percorrida.
+O problema consiste em determinar uma rota para que uma equipe de manutenção possa percorrer um conjunto de turbinas eólicas, partindo de uma subestação, visitando cada uma delas exatamente uma vez e retornando ao ponto de partida, buscando minimizar o tempo total de deslocamento.
 
-Como o Problema do Caixeiro Viajante pertence à classe dos problemas NP-difíceis, encontrar a solução ótima pode apresentar elevado custo computacional conforme o número de vértices aumenta. Dessa forma, foram utilizadas abordagens heurísticas para construir soluções em tempo computacional reduzido.
-
+Como o Problema do Caixeiro Viajante pertence à classe dos problemas NP-difíceis, encontrar a solução ótima pode apresentar elevado custo computacional conforme o número de vértices aumenta. Dessa forma, foram exploradas diferentes abordagens algorítmicas, incluindo Força Bruta e métodos heurísticos, para encontrar soluções para o problema.
 
 
 🎯 Objetivos
