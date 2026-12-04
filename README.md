@@ -53,7 +53,7 @@ O objetivo é determinar um percurso que parta da subestação, visite todas as 
 
 Como o grafo é completo e não direcionado, o número de arestas é calculado por:
 
-|E| = (12-1) * 11 = 66
+|E| = ((12-1) * 12) / 2 = 66
 
 ### Representação gráfica do parque eólico
 
