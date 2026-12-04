@@ -210,9 +210,6 @@ Esses resultados demonstram que a introdução de aleatoriedade permite explorar
 
 Considerando os 316 minutos encontrados pela Força Bruta como referência, podemos calcular o desvio percentual das soluções:
 
-\[
-Desvio(\%)=\frac{Custo-Custo_{ótimo}}{Custo_{ótimo}}\times100
-\]
 
 | Método | Tempo | Desvio em relação ao ótimo |
 |---|---:|---:|
