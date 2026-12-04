@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
+#include<time.h>
 #include "Graph.h"
+#define TAM_Candidatos 2
 
 Graph::Graph() {
     V = 0;
@@ -195,7 +197,11 @@ void Graph::Guloso(){
         menor = INT_MAX;
         int proximo = -1;
         for(int j = 0; j < V; j++){
-            if(adj[atual][j] == 1 && !visitado[j] && dist[atual][j] < menor && atual != j){
+
+            if(adj[atual][j] == 1 && 
+                !visitado[j] &&
+                 dist[atual][j] < menor && 
+                 atual != j){
 
                 menor = dist[atual][j];
                 proximo = j;
@@ -232,9 +238,84 @@ void Graph::Guloso(){
             printf("%d -> ", percuso[i]);
         }
     }
+
+    free(percuso);
+    free(visitado);
 }
 
 void Graph::GulosoAleatorio(){
 
-    
+    srand(time(NULL));
+
+    int distanciaTotal = 0;
+    int atual = 0;
+    int *visitado = (int*)calloc(V, sizeof(int));
+    int *percuso = (int*)calloc(V + 1, sizeof(int));
+    int candidatos[TAM_Candidatos];
+    int quantidade;
+
+    visitado[0] = 1;
+
+    for(int i = 0; i < V - 1; i++){
+
+        for(quantidade = 0; quantidade < TAM_Candidatos; quantidade++){
+            int menor = INT_MAX;
+            int melhor = -1;
+
+            for(int j = 0; j < V; j++){
+                if(adj[atual][j] == 1 && !visitado[j] && dist[atual][j] < menor){
+                    menor = dist[atual][j];
+                    melhor = j;
+                }
+            }
+
+            if(melhor == -1) break;
+
+            candidatos[quantidade] = melhor;
+            visitado[melhor] = 1;
+        }
+
+        if(quantidade == 0){
+
+            printf("Rota incompleta: sem vizinho livre a partir de %d\n", atual);
+            free(visitado);
+            free(percuso);
+            return;
+        }
+
+        int proximo = candidatos[rand() % quantidade];
+
+        for(int k = 0; k < quantidade; k++){
+            if(candidatos[k] != proximo) visitado[candidatos[k]] = 0;
+        }
+
+        distanciaTotal += dist[atual][proximo];
+        percuso[i + 1] = proximo;
+        atual = proximo;
+    }
+
+    if(adj[atual][0] != 1){
+
+        printf("Rota incompleta: %d nao tem ligacao com o inicio\n", atual);
+
+    } else {
+
+        distanciaTotal += dist[atual][0];
+
+        printf("--- Percurso na Heuristica Gulosa-Aleatoria ---\n");
+        printf("Distancia total: %d\n", distanciaTotal);
+        for(int i = 0; i < V + 1; i ++){
+
+            if(i == V){
+                
+                printf("%d\n", percuso[i]);
+                break;
+            }
+
+            printf("%d -> ", percuso[i]);
+        }
+    }
+
+    free(visitado);
+    free(percuso);
 }
