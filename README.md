@@ -57,7 +57,9 @@ Como o grafo é completo e não direcionado, o número de arestas é calculado p
 |E|=\frac{12(12-1)}{2}=66
 \]
 
-### Representação gráfica
+### Representação gráfica do parque eólico
+
+A figura abaixo apresenta a modelagem do grafo, representando as turbinas e a subestação como vértices e os possíveis deslocamentos como arestas.
 
 ![Representação do grafo das turbinas eólicas](grafo_eolicas2.png)
 
@@ -110,7 +112,7 @@ A segunda abordagem implementada foi a **Heurística Gulosa**, utilizando o mét
 
 Sua lógica consiste em construir uma solução gradualmente, escolhendo, a cada etapa, o vértice não visitado que apresenta o menor tempo de deslocamento em relação ao vértice atual.
 
-#### Funcionamento
+**Funcionamento:**
 
 1. Escolher a subestação como vértice inicial;
 2. Marcar o vértice como visitado;
@@ -131,7 +133,7 @@ Nesta implementação, foi utilizada uma **Lista Restrita de Candidatos (LRC) co
 
 Diferentemente da heurística gulosa tradicional, que sempre seleciona o candidato de menor custo, a abordagem gulosa-aleatória considera os dois melhores candidatos disponíveis em cada etapa e realiza uma escolha aleatória entre eles.
 
-#### Funcionamento
+**Funcionamento:**
 
 1. Escolher a subestação como vértice inicial;
 2. Identificar os vértices ainda não visitados;
@@ -162,31 +164,45 @@ Os resultados encontrados foram:
 | Gulosa-Aleatória | Melhor caso encontrado | **343 min** |
 | Gulosa-Aleatória | Pior caso encontrado | **544 min** |
 
-### Percursos encontrados
+### 1. Força Bruta — 316 minutos
 
-**Força Bruta — 316 minutos**
+**Percurso encontrado:**
 
 ```text
 0 → 1 → 3 → 4 → 11 → 2 → 7 → 9 → 6 → 8 → 5 → 10 → 0
 ```
 
-**Heurística Gulosa — 354 minutos**
+![Percurso encontrado pela Força Bruta](grafo_melhor_caminho.png)
+
+### 2. Heurística Gulosa — 354 minutos
+
+**Percurso encontrado:**
 
 ```text
 0 → 8 → 6 → 9 → 7 → 2 → 11 → 1 → 3 → 4 → 10 → 5 → 0
 ```
 
-**Heurística Gulosa-Aleatória — Melhor caso: 343 minutos**
+![Percurso encontrado pela Heurística Gulosa](Caminho_Guloso.png)
+
+### 3. Heurística Gulosa-Aleatória — Melhor caso: 343 minutos
+
+**Percurso encontrado:**
 
 ```text
 0 → 8 → 6 → 9 → 7 → 2 → 11 → 4 → 3 → 1 → 5 → 10 → 0
 ```
 
-**Heurística Gulosa-Aleatória — Pior caso: 544 minutos**
+![Melhor percurso encontrado pela Heurística Gulosa-Aleatória](<Caminho_GulosoAleatorio(Melhor).png>)
+
+### 4. Heurística Gulosa-Aleatória — Pior caso: 544 minutos
+
+**Percurso encontrado:**
 
 ```text
 0 → 8 → 6 → 11 → 2 → 9 → 5 → 1 → 4 → 10 → 3 → 7 → 0
 ```
+
+![Pior percurso encontrado pela Heurística Gulosa-Aleatória](<Caminho_GulosoAleatorio(Pior).png>)
 
 ### Análise comparativa
 
@@ -217,14 +233,6 @@ O melhor resultado da Heurística Gulosa-Aleatória apresentou um desvio menor q
 
 Por outro lado, o pior resultado evidencia que a aleatoriedade também pode prejudicar a qualidade da solução.
 
-### Visualização dos resultados
-
-![Comparação visual dos quatro resultados](NOME_DA_IMAGEM_DOS_QUATRO_TESTES.png)
-
-### Visualização do grafo e do percurso
-
-![Melhor caminho encontrado](grafo_melhor_caminho.png)
-
 ---
 
 ## 💻 Tecnologias utilizadas
@@ -242,10 +250,14 @@ Por outro lado, o pior resultado evidencia que a aleatoriedade também pode prej
 ```text
 .
 ├── README.md
-├── Pasta dos códigos/
+├── Pasta dos Códigos/
 │   ├── Grafo.h
 │   ├── OperacoesNoGrafo.cpp
 │   └── main.cpp
+├── Caminho_Guloso.png
+├── Caminho_GulosoAleatorio(Melhor).png
+├── Caminho_GulosoAleatorio(Pior).png
+├── Eolicas.txt
 ├── grafo_eolicas2.png
 └── grafo_melhor_caminho.png
 ```
@@ -255,8 +267,12 @@ Por outro lado, o pior resultado evidencia que a aleatoriedade também pode prej
 - **Grafo.h:** declaração da classe e dos atributos relacionados à estrutura do grafo.
 - **OperacoesNoGrafo.cpp:** implementação das operações e funcionalidades relacionadas ao grafo e aos algoritmos.
 - **main.cpp:** arquivo principal, responsável pela execução do programa.
+- **Eolicas.txt:** arquivo com os dados da instância utilizada.
 - **grafo_eolicas2.png:** representação visual do grafo utilizado no problema.
-- **grafo_melhor_caminho.png:** representação visual do percurso encontrado.
+- **grafo_melhor_caminho.png:** representação do percurso encontrado pela Força Bruta.
+- **Caminho_Guloso.png:** representação do percurso encontrado pela Heurística Gulosa.
+- **Caminho_GulosoAleatorio(Melhor).png:** representação do melhor percurso encontrado pela Heurística Gulosa-Aleatória.
+- **Caminho_GulosoAleatorio(Pior).png:** representação do pior percurso encontrado pela Heurística Gulosa-Aleatória.
 
 ---
 
@@ -283,10 +299,10 @@ cd NOME_DO_REPOSITORIO
 
 ### 3. Compilar os arquivos
 
-Considerando que os arquivos C++ estão dentro da pasta `Pasta dos códigos`, utilize:
+Considerando que os arquivos C++ estão dentro da pasta `Pasta dos Códigos`, utilize:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra "Pasta dos códigos/main.cpp" "Pasta dos códigos/OperacoesNoGrafo.cpp" -o programa
+g++ -std=c++17 -Wall -Wextra "Pasta dos Códigos/main.cpp" "Pasta dos Códigos/OperacoesNoGrafo.cpp" -o programa
 ```
 
 O arquivo `Grafo.h` não precisa ser compilado separadamente, pois é incluído pelos arquivos `.cpp` que o utilizam.
@@ -345,7 +361,6 @@ Trabalho desenvolvido por uma equipe composta por quatro integrantes.
 
 - MUNARI, Pedro. **Heurística do Vizinho Mais Próximo, Problema do Caixeiro Viajante, Pesquisa Operacional**. UFSCar. YouTube, 30 mar. 2022. Disponível em: https://www.youtube.com/watch?v=tEryMeECijE. Acesso em: 2 dez. 2026.
 - CORMEN, Thomas H. et al. **Introduction to Algorithms**. MIT Press.
-- GOLDBARG, Marco Cesar; LUNA, Henrique Pacca L. **Otimização Combinatória e Programação Linear: Modelos e Algoritmos**.
 
 ---
 
